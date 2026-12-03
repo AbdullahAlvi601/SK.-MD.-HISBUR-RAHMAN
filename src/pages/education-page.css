@@ -1,0 +1,53 @@
+.education-heading-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+.education-heading-row .page-heading { margin-bottom: 0; }
+.education-heading-mark { flex: none; margin: 0 0 0.45rem; color: var(--copper-ink); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; }
+.education-timeline { position: relative; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.education-timeline-empty { min-height: 310px; display: grid; align-items: center; }
+.education-empty-card { position: relative; z-index: 2; width: min(100%, 680px); margin: 2rem 0 2rem 14%; }
+.education-circuit { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; color: var(--copper); pointer-events: none; }
+.education-circuit .education-track { stroke: var(--line); stroke-width: 1.8; vector-effect: non-scaling-stroke; }
+.education-circuit .education-pulse { stroke: var(--copper); stroke-width: 2; stroke-dasharray: 2 20; vector-effect: non-scaling-stroke; animation: education-pulse 6s linear infinite; }
+.education-circuit circle { fill: var(--cream); stroke: var(--copper); stroke-width: 1.8; vector-effect: non-scaling-stroke; }
+.education-list { position: relative; display: grid; gap: 1.2rem; margin: 0; padding: 0.7rem 0; list-style: none; }
+.education-item { position: relative; min-height: 215px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.education-node { position: absolute; z-index: 2; top: 50%; left: 50%; width: 17px; height: 17px; border: 3px solid var(--copper); border-radius: 50%; background: var(--cream); box-shadow: 0 0 0 6px var(--cream); transform: translate(-50%, -50%); }
+.education-card { position: relative; z-index: 1; grid-column: 2; width: min(100% - 2.5rem, 480px); padding: 1.5rem 1.7rem; border: 1px solid var(--line); border-radius: 4px 18px 18px 4px; background: var(--surface); }
+.education-item.is-reversed .education-card { grid-column: 1; grid-row: 1; justify-self: end; border-radius: 18px 4px 4px 18px; text-align: right; }
+.education-index { margin: 0 0 0.55rem; color: var(--copper-ink); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.education-card h3 { margin: 0; color: var(--teal); font: 650 clamp(1.25rem, 2.1vw, 1.65rem)/1.25 var(--heading); }
+.education-institution { margin: 0.5rem 0 0; color: var(--charcoal); font-size: 1.04rem; font-weight: 600; line-height: 1.45; }
+.education-meta { display: flex; flex-wrap: wrap; gap: 0.55rem 1rem; margin-top: 1rem; }
+.education-item.is-reversed .education-meta { justify-content: flex-end; }
+.education-meta p { display: grid; gap: 0.15rem; margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
+.education-meta p span { color: var(--copper-ink); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.education-dates { width: 100%; margin: 0; color: var(--muted); font-size: 0.9rem; }
+.education-details { margin: 1rem 0 0; color: var(--muted); font-size: 0.98rem; line-height: 1.65; }
+.education-achievements { display: inline-grid; gap: 0.4rem; margin: 0.9rem 0 0; padding: 0 1.1rem; color: var(--muted); font-size: 0.95rem; line-height: 1.5; text-align: left; }
+@keyframes education-pulse { to { stroke-dashoffset: -132; } }
+@media (max-width: 820px) {
+  .education-heading-row { align-items: flex-start; flex-direction: column; gap: 0.75rem; }
+  .education-heading-mark { margin: 0; }
+  .education-timeline-empty { min-height: 280px; }
+  .education-empty-card { width: 92%; margin: 2rem 0 2rem 8%; }
+  .education-item { min-height: 195px; }
+  .education-card { width: min(100% - 2rem, 410px); }
+}
+@media (max-width: 760px) {
+  .education-timeline { margin-top: 2.4rem; }
+  .education-circuit { display: none; }
+  .education-list { gap: 0.85rem; padding: 0 0 0 1.7rem; }
+  .education-list::before { position: absolute; top: 0; bottom: 0; left: 8px; width: 1.5px; background: var(--line); content: ''; }
+  .education-list::after { position: absolute; top: 0; bottom: 0; left: 8px; width: 1.5px; background: var(--copper); content: ''; transform: scaleY(0.45); transform-origin: top; animation: education-line-reveal 1.2s ease-out both; }
+  .education-item, .education-item.is-reversed { min-height: 0; display: block; padding: 0.35rem 0 0.35rem 1.1rem; }
+  .education-node { top: 1.45rem; left: -1.7rem; width: 15px; height: 15px; transform: translateX(-50%); }
+  .education-card, .education-item.is-reversed .education-card { width: 100%; padding: 1.15rem; border-radius: 4px 14px 14px 4px; text-align: left; }
+  .education-item.is-reversed .education-meta { justify-content: flex-start; }
+  .education-card h3 { font-size: 1.24rem; }
+  .education-institution { font-size: 1rem; }
+  .education-empty-card { width: 100%; margin: 1.5rem 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .education-circuit .education-pulse, .education-list::after { animation: none; }
+  .education-list::after { transform: scaleY(1); }
+}
+@keyframes education-line-reveal { from { transform: scaleY(0); } to { transform: scaleY(1); } }
